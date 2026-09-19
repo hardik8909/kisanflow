@@ -6,6 +6,7 @@ import { isSeeded, seedDatabase } from './db/seed.ts';
 import { getDemoMode } from './db/meta.ts';
 import { buildRouter } from './routes/index.ts';
 import { startSimulation, stopSimulation } from './simulation/engine.ts';
+import { tryServeStatic } from './http/static.ts';
 
 /**
  * ── KisanFlow API server ─────────────────────────────────────────────────────
@@ -32,6 +33,7 @@ function bootstrap(): void {
 
   const router = buildRouter();
   const server = http.createServer((req, res) => {
+    if (tryServeStatic(req, res)) return;
     router.handle(req, res).catch((err) => {
       log.error('Unhandled request error:', (err as Error)?.message ?? err);
       if (!res.headersSent) {

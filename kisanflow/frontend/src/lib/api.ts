@@ -79,7 +79,10 @@ async function request<T>(
   const data = text ? safeJson(text) : null;
 
   if (!res.ok) {
-    const message = (data && typeof data === 'object' && 'error' in data && String((data as { error: unknown }).error)) || res.statusText || 'Request failed';
+    const message =
+      data && typeof data === 'object' && 'error' in data
+        ? String((data as { error: unknown }).error)
+        : res.statusText || 'Request failed';
     const fields = data && typeof data === 'object' && 'fields' in data ? (data as { fields?: Record<string, string> }).fields : undefined;
     throw new ApiError(message, res.status, fields);
   }

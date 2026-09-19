@@ -10,7 +10,8 @@
     "seed": "node --experimental-strip-types --experimental-sqlite --disable-warning=ExperimentalWarning src/db/seed.ts",
     "reset": "node --experimental-strip-types --experimental-sqlite --disable-warning=ExperimentalWarning src/db/seed.ts --force",
     "smoke": "node --experimental-strip-types --experimental-sqlite --disable-warning=ExperimentalWarning smoke.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "echo 'kisanflow-backend: no build step needed (runs .ts directly via --experimental-strip-types)'"
   },
   "devDependencies": {},
   "dependencies": {},

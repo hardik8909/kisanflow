@@ -7,7 +7,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { CalendarClock, ChevronDown, Home, LayoutGrid, LogOut, MapPin, Signal, User } from 'lucide-react';
+import { CalendarClock, ChevronDown, Home, LogOut, MapPin, Signal, User } from 'lucide-react';
 import { Wordmark } from '../brand';
 import { ConnectionPill } from '../ConnectionPill';
 import { NotificationBell } from '../NotificationBell';

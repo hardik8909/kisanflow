@@ -15,7 +15,6 @@ import {
   LiveDot,
   LoadingBlock,
   Token,
-  cn,
 } from '../components/ui';
 import { AnimatedNumber } from '../components/AnimatedNumber';
 import { formatClock, formatRelative, formatWaitShort, formatTime } from '../lib/format';

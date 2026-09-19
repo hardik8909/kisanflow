@@ -27,7 +27,6 @@ import {
   QueueStatusBadge,
   SectionHeader,
   Token,
-  cn,
 } from '../../components/ui';
 import { AnimatedNumber } from '../../components/AnimatedNumber';
 import { formatKm, formatSlotRange, formatWait, formatDate, formatQuintals } from '../../lib/format';
