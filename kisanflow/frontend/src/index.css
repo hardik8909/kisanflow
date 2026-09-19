@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   KisanFlow design system
+   Forest-green / wheat / warm-paper palette on IBM Plex. The mono face is
+   reserved for real codes and figures (tokens, counts, money) — never as
+   decoration — because in this product those strings *are* data.
+   ============================================================================ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ring: 47 106 74; /* forest-500, for focus rings */
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Mono is data: line figures up, tabular so columns of numbers align. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'zero' 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  /* Visible, on-brand keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: #e6cf94; /* wheat-200 */
+    color: #123422; /* forest-800 */
+  }
+
+  /* Quiet, on-theme scrollbars (WebKit). */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d3d5cb;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aecbb8;
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Layout helpers ──────────────────────────────────────────────────── */
+  .kf-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .kf-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-card px-4 py-2.5 text-sm font-semibold
+           transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .kf-btn-primary {
+    @apply kf-btn bg-forest-600 text-white hover:bg-forest-700 active:bg-forest-800;
+  }
+  .kf-btn-accent {
+    @apply kf-btn bg-wheat-500 text-forest-900 hover:bg-wheat-400 active:bg-wheat-600;
+  }
+  .kf-btn-secondary {
+    @apply kf-btn border border-line-strong bg-white text-ink-soft hover:border-forest-300 hover:text-forest-700;
+  }
+  .kf-btn-ghost {
+    @apply kf-btn text-ink-soft hover:bg-forest-50 hover:text-forest-700;
+  }
+  .kf-btn-danger {
+    @apply kf-btn bg-status-high text-white hover:brightness-95 active:brightness-90;
+  }
+  .kf-btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .kf-btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* ── Surfaces ────────────────────────────────────────────────────────── */
+  .kf-card {
+    @apply rounded-card border border-line bg-white shadow-card;
+  }
+  .kf-panel {
+    @apply rounded-card border border-line bg-white shadow-panel;
+  }
+
+  /* ── Form controls ───────────────────────────────────────────────────── */
+  .kf-label {
+    @apply mb-1.5 block text-sm font-medium text-ink-soft;
+  }
+  .kf-input {
+    @apply w-full rounded-card border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink
+           placeholder:text-ink-faint transition-colors
+           focus:border-forest-400 focus:outline-none focus:ring-2 focus:ring-forest-500/25;
+  }
+  .kf-input-error {
+    @apply border-status-high focus:border-status-high focus:ring-status-high/20;
+  }
+  .kf-hint {
+    @apply mt-1 text-xs text-ink-muted;
+  }
+  .kf-error {
+    @apply mt-1 text-xs font-medium text-status-high;
+  }
+
+  /* ── Token chip: a farmer's queue token, always mono ─────────────────── */
+  .kf-token {
+    @apply inline-flex items-center rounded-md bg-forest-50 px-2 py-0.5 font-mono text-sm
+           font-semibold tracking-tight text-forest-700 ring-1 ring-inset ring-forest-100;
+  }
+
+  /* ── Badge base (color comes from constants via utility classes) ─────── */
+  .kf-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* ── Eyebrow: used sparingly, sentence case, not tracked-out caps ─────── */
+  .kf-eyebrow {
+    @apply text-sm font-semibold text-forest-600;
+  }
+
+  /* ── Skeleton shimmer ────────────────────────────────────────────────── */
+  .kf-skeleton {
+    @apply relative overflow-hidden rounded-md bg-line/70;
+  }
+  .kf-skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@layer utilities {
+  /* A live "breathing" dot for realtime indicators. */
+  .kf-live-dot {
+    @apply relative inline-flex h-2 w-2 rounded-full bg-status-normal;
+  }
+  .kf-live-dot::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-status-normal;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
